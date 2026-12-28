@@ -13,6 +13,7 @@
     "EntityMixin",
     "FallingBlockEntityMixin",
     "LivingEntityMixin",
+    "MinecartChestMixin",
     "MonsterMixin",
     "PrimedTntMixin",
     "SlimeMixin",
