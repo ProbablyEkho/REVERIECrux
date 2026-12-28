@@ -3,9 +3,12 @@
   "package": "dev.probablyekho.reveriecrux.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractSkeletonMixin",
     "BaseSpawnerMixin",
+    "CalendarUtilMixin",
     "CarpetBlockMixin",
     "CaveSoundManagerMixin",
+    "ChestBlockMixin",
     "CreeperMixin",
     "EntityMixin",
     "FallingBlockEntityMixin",
@@ -13,8 +16,10 @@
     "MonsterMixin",
     "PrimedTntMixin",
     "SlimeMixin",
+    "SmoothPipelineMixin",
     "SpiderMixin",
-    "TreeGrowerMixin"
+    "TreeGrowerMixin",
+    "ZombieMixin"
   ],
   "injectors": {
     "defaultRequire": 1

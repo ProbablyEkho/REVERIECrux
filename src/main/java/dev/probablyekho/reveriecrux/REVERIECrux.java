@@ -1,5 +1,9 @@
 package dev.probablyekho.reveriecrux;
 
+import dev.probablyekho.reveriecrux.block.ReverieBlocks;
+import dev.probablyekho.reveriecrux.item.ReverieItems;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -14,5 +18,15 @@ public class REVERIECrux {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public REVERIECrux(IEventBus modEventBus, ModContainer modContainer) {
+        ReverieBlocks.register(modEventBus);
+        ReverieItems.register(modEventBus);
+
+        modEventBus.addListener(this::addCreative);
+    }
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ReverieBlocks.CLAY);
+        }
     }
 }

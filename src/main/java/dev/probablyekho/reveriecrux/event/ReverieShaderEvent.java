@@ -8,7 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 @EventBusSubscriber
-public class ReverieShader {
+public class ReverieShaderEvent {
     static Minecraft minecraft = Minecraft.getInstance();
 
     @SubscribeEvent
