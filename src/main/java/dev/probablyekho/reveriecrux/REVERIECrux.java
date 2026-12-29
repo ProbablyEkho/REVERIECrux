@@ -1,6 +1,7 @@
 package dev.probablyekho.reveriecrux;
 
 import dev.probablyekho.reveriecrux.block.ReverieBlocks;
+import dev.probablyekho.reveriecrux.config.FlowerMixConfig;
 import dev.probablyekho.reveriecrux.item.ReverieItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -20,6 +21,8 @@ public class REVERIECrux {
     public REVERIECrux(IEventBus modEventBus, ModContainer modContainer) {
         ReverieBlocks.register(modEventBus);
         ReverieItems.register(modEventBus);
+
+        FlowerMixConfig.load();
 
         modEventBus.addListener(this::addCreative);
     }
