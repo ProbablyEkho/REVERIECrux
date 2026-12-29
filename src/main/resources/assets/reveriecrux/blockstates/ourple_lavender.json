@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "flower_amount=1": {
+      "model": "reveriecrux:block/ourple_lavender_1"
+    },
+    "flower_amount=2": {
+      "model": "reveriecrux:block/ourple_lavender_2"
+    },
+    "flower_amount=3": {
+      "model": "reveriecrux:block/ourple_lavender_3"
+    },
+    "flower_amount=4": {
+      "model": "reveriecrux:block/ourple_lavender_4"
+    }
+  }
+}

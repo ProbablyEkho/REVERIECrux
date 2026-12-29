@@ -27,6 +27,14 @@ public class REVERIECrux {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ReverieBlocks.CLAY);
+            event.accept(ReverieBlocks.RED_POPPY);
+            event.accept(ReverieBlocks.ORANGE_MARIGOLD);
+            event.accept(ReverieBlocks.YELLOW_BUTTERCUP);
+            event.accept(ReverieBlocks.GREEN_DAHLIA);
+            event.accept(ReverieBlocks.CYAN_ROSE);
+            event.accept(ReverieBlocks.BLUE_AMSONIA);
+            event.accept(ReverieBlocks.OURPLE_LAVENDER);
+            event.accept(ReverieBlocks.PINK_PEONY);
         }
     }
 }

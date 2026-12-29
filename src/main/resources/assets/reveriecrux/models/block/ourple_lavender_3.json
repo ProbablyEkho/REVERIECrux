@@ -1,0 +1,7 @@
+{
+  "render_type": "cutout_mipped",
+  "parent": "reveriecrux:block/cross_3",
+  "textures": {
+    "cross": "reveriecrux:block/ourple_lavender"
+  }
+}

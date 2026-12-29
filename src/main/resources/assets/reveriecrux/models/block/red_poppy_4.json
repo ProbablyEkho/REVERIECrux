@@ -1,0 +1,7 @@
+{
+  "render_type": "cutout_mipped",
+  "parent": "reveriecrux:block/cross_4",
+  "textures": {
+    "cross": "reveriecrux:block/red_poppy"
+  }
+}

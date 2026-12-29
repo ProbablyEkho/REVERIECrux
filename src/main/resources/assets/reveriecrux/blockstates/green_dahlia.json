@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "flower_amount=1": {
+      "model": "reveriecrux:block/green_dahlia_1"
+    },
+    "flower_amount=2": {
+      "model": "reveriecrux:block/green_dahlia_2"
+    },
+    "flower_amount=3": {
+      "model": "reveriecrux:block/green_dahlia_3"
+    },
+    "flower_amount=4": {
+      "model": "reveriecrux:block/green_dahlia_4"
+    }
+  }
+}

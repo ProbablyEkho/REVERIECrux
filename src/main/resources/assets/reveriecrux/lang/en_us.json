@@ -1,3 +1,12 @@
 {
-  "block.reveriecrux.clay": "Clay"
+  "block.reveriecrux.clay": "Clay",
+  
+  "block.reveriecrux.red_poppy": "Red Poppy",
+  "block.reveriecrux.orange_marigold": "Orange Marigold",
+  "block.reveriecrux.yellow_buttercup": "Yellow Buttercup",
+  "block.reveriecrux.green_dahlia": "Green Dahlia",
+  "block.reveriecrux.cyan_rose": "Cyan Rose",
+  "block.reveriecrux.blue_amsonia": "Blue Amsonia",
+  "block.reveriecrux.ourple_lavender": "Ourple Lavender",
+  "block.reveriecrux.pink_peony": "Pink Peony"
 }
