@@ -13,6 +13,7 @@
     "CreeperMixin",
     "EntityMixin",
     "FallingBlockEntityMixin",
+    "FoliageColorMixin",
     "LivingEntityMixin",
     "MinecartChestMixin",
     "MonsterMixin",
