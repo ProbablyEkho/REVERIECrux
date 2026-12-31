@@ -27,6 +27,7 @@ public class ReverieBlocks {
     }
 
     public static final DeferredBlock<Block> CLAY = registerBlock("clay", () -> new ReverieClayBlock(new ColorRGBA(10791096), BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).instrument(NoteBlockInstrument.FLUTE).strength(0.6F).sound(SoundType.GRAVEL)));
+    public static final DeferredBlock<Block> SPROUTS = registerBlock("sprouts", () -> new ReverieBushBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).replaceable().noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredBlock<Block> RED_POPPY = registerBlock("red_poppy", () -> new ReverieFlowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> ORANGE_MARIGOLD = registerBlock("orange_marigold", () -> new ReverieFlowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
