@@ -32,15 +32,18 @@ public abstract class ScreenEffectRendererMixin {
         ci.cancel();
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, texture.contents().name().withPath(path -> "textures/" + path + ".png"));
-        RenderSystem.setShaderColor(0.5F, 0.5F, 0.5F, 1.0F);
-        float yRot = -player.getYRot() / 32.0F;
-        float xRot = player.getXRot() / 32.0F;
+        RenderSystem.enableBlend();
+        RenderSystem.setShaderColor(0.5F, 0.5F, 0.5F, 1F);
+        float yRot = -player.getYRot() / 32F;
+        float xRot = player.getXRot() / 32F;
         Matrix4f matrix4f = poseStack.last().pose();
         BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        bufferbuilder.addVertex(matrix4f, -1.0F, -1.0F, -0.5F).setUv(2.0F + yRot, 2.0F + xRot);
-        bufferbuilder.addVertex(matrix4f, 1.0F, -1.0F, -0.5F).setUv(0.0F + yRot, 2.0F + xRot);
-        bufferbuilder.addVertex(matrix4f, 1.0F, 1.0F, -0.5F).setUv(0.0F + yRot, 0.0F + xRot);
-        bufferbuilder.addVertex(matrix4f, -1.0F, 1.0F, -0.5F).setUv(2.0F + yRot, 0.0F + xRot);
+        bufferbuilder.addVertex(matrix4f, -1F, -1F, -0.5F).setUv(2F + yRot, 2F + xRot);
+        bufferbuilder.addVertex(matrix4f, 1F, -1F, -0.5F).setUv(0F + yRot, 2F + xRot);
+        bufferbuilder.addVertex(matrix4f, 1F, 1F, -0.5F).setUv(0F + yRot, 0F + xRot);
+        bufferbuilder.addVertex(matrix4f, -1F, 1F, -0.5F).setUv(2F + yRot, 0F + xRot);
         BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
+        RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+        RenderSystem.disableBlend();
     }
 }
