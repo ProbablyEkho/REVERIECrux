@@ -40,6 +40,7 @@
     "LivingEntityRendererMixin",
     "LocalPlayerMixin",
     "PlayerModelMixin",
+    "ScreenEffectRendererMixin",
     "SimpleSoundInstanceMixin"
   ]
 }

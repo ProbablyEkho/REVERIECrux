@@ -21,16 +21,13 @@ public class LeavesBlockMixin extends Block {
 
     @Override
     protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
-        if (context == CollisionContext.empty()) {
-            return Shapes.block();
-        }
-        else if (context instanceof EntityCollisionContext entityContext) {
+        if (context instanceof EntityCollisionContext entityContext) {
             if (entityContext.getEntity() instanceof LivingEntity livingEntity) {
-                if (livingEntity.getMainHandItem().is(ItemTags.HOES)) {
-                    return Shapes.block();
+                if (livingEntity.getMainHandItem().is(ItemTags.AXES)) {
+                    return Shapes.empty();
                 }
             }
         }
-        return Shapes.empty();
+        return Shapes.block();
     }
 }

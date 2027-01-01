@@ -5,8 +5,10 @@ import dev.probablyekho.reveriecrux.config.FlowerMixConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.util.TriState;
@@ -38,8 +41,18 @@ public class ReverieFlowerBlock extends BushBlock implements BonemealableBlock {
         return !blockPlaceContext.isSecondaryUseActive() && blockPlaceContext.getItemInHand().is(this.asItem()) && blockState.getValue(AMOUNT) < 4 || super.canBeReplaced(blockState, blockPlaceContext);
     }
 
-    protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return Block.box(6.0F - blockState.getValue(AMOUNT), 0.0F, 6.0F - blockState.getValue(AMOUNT), 10.0F + blockState.getValue(AMOUNT), 10.0F, 10.0F + blockState.getValue(AMOUNT));
+    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        if (context == CollisionContext.empty()) {
+            return Block.box(6.0F - state.getValue(AMOUNT), 0.0F, 6.0F - state.getValue(AMOUNT), 10.0F + state.getValue(AMOUNT), 10.0F, 10.0F + state.getValue(AMOUNT));
+        }
+        else if (context instanceof EntityCollisionContext entityContext) {
+            if (entityContext.getEntity() instanceof LivingEntity livingEntity) {
+                if (livingEntity.getMainHandItem().is(ItemTags.HOES)) {
+                    return Block.box(0, 0, 0, 16, 12, 16);
+                }
+            }
+        }
+        return Block.box(6.0F - state.getValue(AMOUNT), 0.0F, 6.0F - state.getValue(AMOUNT), 10.0F + state.getValue(AMOUNT), 10.0F, 10.0F + state.getValue(AMOUNT));
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
