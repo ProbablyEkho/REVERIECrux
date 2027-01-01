@@ -15,6 +15,7 @@
     "EntityMixin",
     "FallingBlockEntityMixin",
     "FoliageColorMixin",
+    "LeavesBlockMixin",
     "LivingEntityMixin",
     "MinecartChestMixin",
     "MonsterMixin",
